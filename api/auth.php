@@ -2,7 +2,7 @@
 // api/auth.php - Handles Login and Registration
 session_start();
 header('Content-Type: application/json');
-require_once '../db_connect.php';
+require_once '../php/db_connect.php';
 
 $action = $_GET['action'] ?? '';
 

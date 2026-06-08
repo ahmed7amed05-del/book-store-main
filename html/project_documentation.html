@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comprehensive Documentation for Dar Al-Noor E-Bookstore</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 2.5cm;
+      }
+      body {
+        font-family: "Times New Roman", Times, serif;
+        line-height: 1.8;
+        color: #000;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 21cm;
+        margin: 2rem auto;
+        background: #fff;
+        padding: 3rem 4rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+      .academic-header {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 3rem;
+        border-bottom: 2px solid #000;
+        padding-bottom: 1rem;
+      }
+      .academic-header img {
+        width: 100%;
+        max-width: 700px;
+        object-fit: contain;
+      }
+      .cover-page {
+        text-align: center;
+        margin-bottom: 5rem;
+        min-height: 50vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .cover-title {
+        font-size: 2.5rem;
+        color: #000;
+        font-weight: bold;
+        margin-top: 2rem;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        line-height: 1.3;
+      }
+      .cover-subtitle {
+        font-size: 1.6rem;
+        color: #333;
+        margin-bottom: 4rem;
+        font-style: italic;
+      }
+      .cover-details {
+        font-size: 1.3rem;
+        text-align: left;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 650px;
+        padding: 2.5rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #fafafa;
+      }
+      .cover-details p {
+        margin-bottom: 1rem;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: #000;
+        margin-top: 2.5rem;
+        font-weight: bold;
+      }
+      h2 {
+        font-size: 1.8rem;
+        border-bottom: 2px solid #000;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        color: #222;
+      }
+      h4 {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+        color: #444;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .toc {
+        margin-bottom: 3rem;
+        padding: 2rem;
+        background-color: #fdfdfd;
+        border: 1px solid #eee;
+        border-radius: 8px;
+      }
+      .toc ul {
+        list-style-type: none;
+        padding-left: 0;
+      }
+      .toc li {
+        margin-bottom: 0.8rem;
+        font-size: 1.2rem;
+        border-bottom: 1px dashed #ccc;
+        padding-bottom: 0.3rem;
+      }
+      .toc a {
+        text-decoration: none;
+        color: #000;
+        display: block;
+      }
+      .toc a:hover {
+        color: #0056b3;
+      }
+      p {
+        text-align: justify;
+        font-size: 1.15rem;
+        margin-bottom: 1.5rem;
+      }
+      ul,
+      ol {
+        font-size: 1.15rem;
+        margin-bottom: 2rem;
+        padding-left: 2.5rem;
+      }
+      li {
+        margin-bottom: 0.8rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 2.5rem 0;
+        font-size: 1.1rem;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid #000;
+      }
+      th,
+      td {
+        padding: 12px 15px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+      .bold {
+        font-weight: bold;
+      }
+      .team-table th {
+        background-color: #e2e8f0;
+      }
+      .code-block {
+        background-color: #f8f9fa;
+        border: 1px solid #ddd;
+        padding: 1rem;
+        border-radius: 5px;
+        font-family: monospace;
+        font-size: 1rem;
+        overflow-x: auto;
+        margin-bottom: 1.5rem;
+      }
+      .page-break {
+        page-break-before: always;
+        margin-top: 5rem;
+      }
+      @media print {
+        body {
+          background: #fff;
+        }
+        .container {
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+          max-width: 100%;
+        }
+        .page-break {
+          page-break-before: always;
+          margin-top: 0;
+        }
+      }
+
+      /* Walkthrough & Screenshot Styling */
+      .walkthrough-section {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+      }
+      .screenshot-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5rem;
+        margin: 2rem 0;
+      }
+      .screenshot-item {
+        width: 100%;
+        max-width: 650px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 12px;
+        background-color: #fafafa;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        box-sizing: border-box;
+        text-align: center;
+        page-break-inside: avoid;
+      }
+      .screenshot-item img {
+        width: 100%;
+        max-height: 380px;
+        object-fit: contain;
+        border-radius: 4px;
+        border: 1px solid #eee;
+      }
+      .screenshot-item .caption {
+        font-size: 1rem;
+        color: #555;
+        margin-top: 10px;
+        font-style: italic;
+        font-weight: bold;
+      }
+      .three-tier-diag {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        margin: 2.5rem 0;
+        gap: 1rem;
+      }
+      .tier-box {
+        width: 30%;
+        border: 2px solid #0a192f;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        background-color: #f7fafc;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      }
+      .tier-title {
+        font-weight: bold;
+        color: #0a192f;
+        margin-bottom: 8px;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+      }
+      .tier-content {
+        font-size: 0.95rem;
+        color: #444;
+      }
+      .arrow-right {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #0a192f;
+      }
+    </style>
+  
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true, theme: 'default' });</script>
+    <style>
+      .mermaid { margin: 2rem auto; text-align: center; }
+      .diagram-caption { text-align: center; font-style: italic; color: #555; margin-bottom: 2rem; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Academic Header Image -->
+      <div class="academic-header">
+        <img
+          src="../شعار_بسيط_كحلي_و_بيج_عن_مكتبة_-removebg-preview.png" style="max-height: 120px; width: auto; margin: 0 auto; display: block;"
+          alt="Academic Header / University Logo"
+        />
+      </div>
+
+      <!-- Cover Page -->
+      <div class="cover-page">
+        <div class="cover-title" style="color: #0a192f; font-size: 2.8rem; margin-top: 1rem;">
+          Comprehensive Project Documentation<br />Dar Al-Noor E-Bookstore
+        </div>
+        <div class="cover-subtitle">Detailed Technical and Academic Report</div>
+
+        <div class="cover-details" style="border: 2px solid #0a192f; background-color: #f7fafc; padding: 2rem;">
+          <p style="margin-bottom: 0.8rem;"><span class="bold" style="color: #0a192f;">Project Name:</span> Dar Al-Noor - Online Bookstore</p>
+          <p style="margin-bottom: 0.8rem;"><span class="bold" style="color: #0a192f;">Institution:</span> Higher Technological Institute (HTI)</p>
+          <p style="margin-bottom: 0.8rem;"><span class="bold" style="color: #0a192f;">Department:</span> Computer Science & Information Systems</p>
+          <p style="margin-bottom: 0.8rem;"><span class="bold" style="color: #0a192f;">Project Supervisors:</span></p>
+          <ul style="list-style-type: none; padding-left: 1.5rem; margin-top: 0.2rem; margin-bottom: 0.8rem;">
+            <li style="margin-bottom: 0.3rem; font-weight: bold;">• Dr. Hatem Khaled Elkhashab</li>
+            <li style="margin-bottom: 0.3rem; font-weight: bold;">• Eng. Hadeer AbdElhameid Mohamed</li>
+          </ul>
+          <p style="margin-bottom: 0.8rem;"><span class="bold" style="color: #0a192f;">Academic Year:</span> May 2026</p>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- Team Members Page -->
+      <h2 class="text-center" id="team">Project Team Members</h2>
+      <p>
+        This project was developed, designed, and implemented collaboratively by
+        the following team members. Each member contributed significantly to the
+        successful delivery of both the front-end user experience and the
+        back-end system architecture.
+      </p>
+
+      <table class="team-table" style="margin-top: 1.5rem; border: 1px solid #0a192f;">
+        <thead>
+          <tr style="background-color: #0a192f; color: #fff;">
+            <th style="border: 1px solid #0a192f; color: #fff; background-color: #0a192f; padding: 10px;">#</th>
+            <th style="border: 1px solid #0a192f; color: #fff; background-color: #0a192f; padding: 10px;">Student Name</th>
+            <th style="border: 1px solid #0a192f; color: #fff; background-color: #0a192f; padding: 10px;">Primary Role / Contribution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="text-align: center; font-weight: bold;">1</td><td>Ahmed Hamed Youssef</td><td>Team Leader & Full-Stack Developer</td></tr>
+          <tr><td style="text-align: center; font-weight: bold;">2</td><td>Ahmed Mohamed Saad Abdel Hafez</td><td>Backend Developer (PHP & API)</td></tr>
+          <tr><td style="text-align: center; font-weight: bold;">3</td><td>Osama Abdullah Ahmed Abdullah</td><td>Database Administrator (MySQL)</td></tr>
+          <tr><td style="text-align: center; font-weight: bold;">4</td><td>Taha Mohamed Eid Mohamed</td><td>Frontend Engineer (UI/UX)</td></tr>
+          <tr><td style="text-align: center; font-weight: bold;">5</td><td>Ahmed Walid Mohamed Mohamed Khedr</td><td>Backend Developer (Orders API)</td></tr>
+          <tr><td style="text-align: center; font-weight: bold;">6</td><td>Ahmed Ashraf Sayed Abdel Fattah</td><td>Frontend Developer (Dashboard UI)</td></tr>
+          <tr><td style="text-align: center; font-weight: bold;">7</td><td>Mohamed Ahmed Abdel Hady Ibrahim Kerd</td><td>QA Tester & Security Auditor</td></tr>
+          <tr><td style="text-align: center; font-weight: bold;">8</td><td>Rajab Fathy Hussein</td><td>System Analyst & Database Designer</td></tr>
+          <tr><td style="text-align: center; font-weight: bold;">9</td><td>Ziad Mohamed Hanafy</td><td>Frontend Developer (Cart Logic)</td></tr>
+          <tr><td style="text-align: center; font-weight: bold;">10</td><td>Bashar Mohamed El-Sayed Hamdy</td><td>Documentation Specialist</td></tr>
+          <tr><td style="text-align: center; font-weight: bold;">11</td><td>Samaa Abdullah Adly Mahmoud</td><td>Frontend Developer (Auth UI)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="page-break"></div>
+
+      <h2 id="intro">1. Introduction</h2>
+      <p>
+        In recent years, the shift toward e-commerce and digital reading has
+        transformed the traditional bookstore industry. The "Dar Al-Noor"
+        project is an interactive web application designed to address this
+        transformation by providing an integrated, robust online environment for
+        buying and selling books.
+      </p>
+      <p>
+        The platform offers a highly attractive, intuitive, and user-friendly
+        interface for customers to browse books across various categories,
+        search for specific titles, add items to a dynamic shopping cart, and
+        securely complete purchase orders. It caters to both physical book
+        deliveries and digital (PDF) book access through a personalized user
+        library.
+      </p>
+      <p>
+        Beyond the customer-facing interface, the project includes an advanced
+        Admin Dashboard tailored for store administrators. This backend portal
+        allows for the efficient management of inventory, monitoring of
+        real-time orders, and dynamic oversight of user accounts, significantly
+        reducing the operational overhead associated with running a traditional
+        bookstore.
+      </p>
+
+      <h2 id="problem">2. Problem Statement</h2>
+      <p>
+        Traditional brick-and-mortar bookstores face significant limitations
+        regarding geographical reach, operating hours, and inventory display
+        space. Customers often struggle to find specific titles without physical
+        assistance. Furthermore, managing inventory, tracking sales, and
+        handling customer data manually or through outdated systems leads to
+        inefficiencies and errors.
+      </p>
+      <p>
+        "Dar Al-Noor" solves these issues by digitizing the entire catalog,
+        offering powerful search and filtering mechanisms, automating the
+        checkout process, and providing administrators with a centralized
+        digital dashboard to monitor all business metrics instantly.
+      </p>
+
+      <div class="page-break"></div>
+
+      <h2 id="goals">3. Project Objectives</h2>
+      <h3>3.1 Business Objectives</h3>
+      <ul>
+        <li>
+          <span class="bold">Market Expansion:</span> Overcome geographical
+          boundaries by allowing users from any location to access the catalog
+          and order books.
+        </li>
+        <li>
+          <span class="bold">Operational Efficiency:</span> Automate inventory
+          tracking, order status updates, and sales calculations to minimize
+          human error.
+        </li>
+        <li>
+          <span class="bold">Customer Retention:</span> Provide a seamless user
+          experience that encourages repeat purchases through features like
+          favorite lists, order history, and digital libraries.
+        </li>
+      </ul>
+
+      <h3>3.2 Technical Objectives</h3>
+      <ul>
+        <li>
+          <span class="bold">Seamless Digital Shopping Experience:</span> Ensure
+          high responsiveness across mobile phones, tablets, and desktop
+          computers using a Mobile-First approach.
+        </li>
+        <li>
+          <span class="bold">Secure and Reliable Architecture:</span> Safeguard
+          user data utilizing standard security practices, including password
+          hashing, session management, and PHP Data Objects (PDO) to prevent SQL
+          Injection attacks.
+        </li>
+        <li>
+          <span class="bold">Decoupled Architecture:</span> Separate the
+          presentation layer (HTML/JS) from the business logic layer (PHP APIs)
+          using AJAX/Fetch to allow for future scalability.
+        </li>
+      </ul>
+
+      <h2 id="tech">4. Technologies and Libraries Used</h2>
+      <p>
+        The project utilizes a modern stack of technologies to ensure
+        performance, security, and a premium aesthetic.
+      </p>
+
+      <h3>4.1 Front-End Technologies</h3>
+      <ul>
+        <li>
+          <span class="bold">HTML5:</span> Used for the foundational semantic
+          structure of the web pages, ensuring accessibility and SEO compliance.
+        </li>
+        <li>
+          <span class="bold">CSS3 & Variables:</span> Handled custom styling.
+          CSS variables were extensively utilized to maintain a consistent color
+          palette (Navy Blue, Beige, Gold) across the entire application, making
+          theme updates (like Dark Mode) highly efficient.
+        </li>
+        <li>
+          <span class="bold">JavaScript (Vanilla ES6+):</span> Added complex
+          interactivity without the overhead of heavy frameworks like React or
+          Angular. It manages the client-side shopping cart utilizing
+          `localStorage`, handles DOM manipulation, and facilitates asynchronous
+          API communications via the Fetch API.
+        </li>
+        <li>
+          <span class="bold">Bootstrap 5 (RTL):</span> A robust CSS framework
+          employed to ensure perfect responsiveness via its grid system, and
+          providing proper Right-To-Left language support for the Arabic
+          interface.
+        </li>
+        <li>
+          <span class="bold">FontAwesome 6:</span> Integrated to provide
+          scalable vector icons that enhance the visual hierarchy, buttons, and
+          user navigation.
+        </li>
+        <li>
+          <span class="bold">AOS (Animate On Scroll):</span> Used to create
+          elegant scroll animations (fade-ups, zooms) that provide a modern
+          feel.
+        </li>
+        <li>
+          <span class="bold">SweetAlert2:</span> Replaced traditional, blocking
+          browser dialogs with modern, customizable, and accessible popup
+          alerts.
+        </li>
+      </ul>
+
+      <h3>4.2 Back-End and Database Technologies</h3>
+      <ul>
+        <li>
+          <span class="bold">PHP (8.x):</span> The primary server-side scripting
+          language. PHP was chosen for its widespread compatibility and fast
+          execution. It processes HTTP requests, manages user sessions securely,
+          processes file uploads (images and PDFs), and serves as the RESTful
+          API backend.
+        </li>
+        <li>
+          <span class="bold">MySQL:</span> A highly reliable relational database
+          management system (RDBMS) responsible for persistently storing all
+          store data, enforcing relationships between users, books, and orders.
+        </li>
+        <li>
+          <span class="bold">PDO (PHP Data Objects):</span> Utilized as the
+          database abstraction layer. PDO was strictly used with Prepared
+          Statements to ensure optimal security against SQL manipulation and
+          injection vulnerabilities.
+        </li>
+      </ul>
+
+      <div class="page-break"></div>
+
+      <h2 id="arch">5. System Architecture & Data Flow</h2>
+      <p>
+        The system adheres to a clean Client-Server Architecture, promoting
+        scalability, ease of maintenance, and clear separation of concerns.
+      </p>
+
+      <h3>5.1 Architectural Layers</h3>
+      <ol>
+        <li>
+          <span class="bold">Presentation Layer (Client):</span> The user's web
+          browser renders the UI. JavaScript acts as the controller on the
+          client side, capturing user inputs (like adding to cart or searching),
+          updating the DOM dynamically, and preparing data for the server.
+        </li>
+        <li>
+          <span class="bold">API / Middleware Layer (Server):</span> A set of
+          dedicated PHP endpoints (e.g., `api/auth.php`, `api/books.php`,
+          `api/orders.php`). These scripts receive JSON payloads or Multipart
+          Form Data, validate user sessions, enforce authorization rules (Admin
+          vs. User), and execute business logic.
+        </li>
+        <li>
+          <span class="bold">Data Layer (Database):</span> The MySQL database
+          that stores all relational entities and enforces Data Integrity
+          through primary and foreign keys.
+        </li>
+      </ol>
+
+      <h3>5.2 Data Flow Example: Placing an Order</h3>
+      <p>When a user decides to checkout, the following data flow occurs:</p>
+      <ul>
+        <li>
+          The client-side JavaScript reads the cart items from `localStorage`.
+        </li>
+        <li>
+          A `POST` request is sent via `fetch()` to `api/orders.php` containing
+          the user's shipping details and the array of book IDs and quantities.
+        </li>
+        <li>The PHP script verifies the user's session.</li>
+        <li>
+          A Database Transaction (`$conn->beginTransaction()`) is initiated.
+        </li>
+        <li>The script inserts a new record into the `orders` table.</li>
+        <li>
+          It loops through the items, inserting them into `order_items` and
+          simultaneously decrementing the `stock` in the `books` table.
+        </li>
+        <li>
+          If any step fails (e.g., insufficient stock), the transaction is
+          rolled back (`$conn->rollBack()`). Otherwise, it is committed
+          (`$conn->commit()`).
+        </li>
+        <li>
+          A success JSON response is sent back to the client, which then clears
+          the local cart and shows a SweetAlert success message.
+        </li>
+      </ul>
+      <div class="page-break"></div>
+      <h3 style="color: #0a192f; margin-top: 2rem;">5.3 System Use Case Diagram</h3>
+      <p>The following Use Case Diagram illustrates the interactions between the main actors (Customer and Administrator) and the bookstore system operations.</p>
+      <div class="mermaid">
+          usecaseDiagram
+          actor Customer as "Customer"
+          actor Admin as "Administrator"
+
+          rectangle "Dar Al-Noor E-Bookstore" {
+              usecase UC1 as "Register / Login"
+              usecase UC2 as "Browse & Search Books"
+              usecase UC3 as "Manage Shopping Cart"
+              usecase UC4 as "Checkout & Payment"
+              usecase UC5 as "Rate & Review Books"
+              usecase UC6 as "Access Digital Library"
+              usecase UC7 as "Manage Inventory (CRUD)"
+              usecase UC8 as "Process Orders"
+              usecase UC9 as "Manage User Roles"
+              usecase UC10 as "View Sales Dashboard"
+          }
+
+          Customer --> UC1
+          Customer --> UC2
+          Customer --> UC3
+          Customer --> UC4
+          Customer --> UC5
+          Customer --> UC6
+
+          Admin --> UC1
+          Admin --> UC7
+          Admin --> UC8
+          Admin --> UC9
+          Admin --> UC10
+      </div>
+      <div class="diagram-caption">Figure 5.1: System Use Case Diagram</div>
+      <div class="page-break"></div>
+      <h3 style="color: #0a192f; margin-top: 2rem;">5.4 System Class Diagram</h3>
+      <p>The following Class Diagram represents the application's core objects, attributes, methods, and class relationships.</p>
+      <div class="mermaid">
+          classDiagram
+          class User {
+              +int id
+              +String fullname
+              +String email
+              +String password
+              +String role
+              +DateTime created_at
+              +login()
+              +register()
+          }
+          class Book {
+              +int id
+              +String title
+              +String author
+              +float price
+              +int stock
+              +String image
+              +String pdf_file
+              +float rating
+              +getDetails()
+              +updateStock()
+          }
+          class Category {
+              +int id
+              +String name
+              +String icon
+              +getBooks()
+          }
+          class Order {
+              +int id
+              +int user_id
+              +float total_amount
+              +String status
+              +String payment_method
+              +String shipping_address
+              +DateTime created_at
+              +createOrder()
+              +updateStatus()
+          }
+          class OrderItem {
+              +int id
+              +int order_id
+              +int book_id
+              +int quantity
+              +float price
+          }
+          class BookRating {
+              +int id
+              +int book_id
+              +int user_id
+              +int rating
+              +String comment
+              +addRating()
+          }
+
+          User "1" -- "*" Order : places
+          User "1" -- "*" BookRating : writes
+          Book "*" -- "1" Category : belongs to
+          Book "1" -- "*" OrderItem : included in
+          Book "1" -- "*" BookRating : receives
+          Order "1" -- "*" OrderItem : contains
+      </div>
+      <div class="diagram-caption">Figure 5.2: System Class Diagram</div>
+
+
+
+      <div class="page-break"></div>
+
+      <h2 id="db">6. Database Schema Design</h2>
+      <p>
+        The `bookstore_db` database is highly normalized to eliminate data
+        redundancy and optimize retrieval speeds. Below is the detailed
+        breakdown of the primary tables and their relationships.
+      </p>
+
+      <h3>6.1 Entity Details</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Table Name</th>
+            <th>Primary Function & Description</th>
+            <th>Key Columns & Data Types</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="bold">users</span></td>
+            <td>
+              Stores customer and administrator credentials. Includes role-based
+              access control.
+            </td>
+            <td>
+              id (PK), fullname (VARCHAR), email (UNIQUE), password (HASHED),
+              role (ENUM: 'admin', 'user'), created_at
+            </td>
+          </tr>
+          <tr>
+            <td><span class="bold">categories</span></td>
+            <td>
+              Defines the various book classifications for filtering and menu
+              generation.
+            </td>
+            <td>id (PK), name (VARCHAR UNIQUE), icon (VARCHAR)</td>
+          </tr>
+          <tr>
+            <td><span class="bold">books</span></td>
+            <td>
+              Holds comprehensive information regarding inventory items. Links
+              to categories.
+            </td>
+            <td>
+              id (PK), title, author, price (DECIMAL), discount, image,
+              pdf_file, category_id (FK), stock (INT), sales_count (INT)
+            </td>
+          </tr>
+          <tr>
+            <td><span class="bold">orders</span></td>
+            <td>
+              Records primary purchase transactions, associated with a user.
+            </td>
+            <td>
+              id (PK), user_id (FK), total_amount (DECIMAL), status (ENUM),
+              shipping_address, phone
+            </td>
+          </tr>
+          <tr>
+            <td><span class="bold">order_items</span></td>
+            <td>
+              Resolves the Many-to-Many relationship between orders and books.
+            </td>
+            <td>
+              id (PK), order_id (FK CASCADE), book_id (FK CASCADE), quantity
+              (INT), price (DECIMAL)
+            </td>
+          </tr>
+          <tr>
+            <td><span class="bold">book_ratings</span></td>
+            <td>
+              Stores customer reviews and numerical ratings. Ensures one rating
+              per user per book.
+            </td>
+            <td>
+              id (PK), book_id (FK), user_id (FK), rating (TINYINT), comment
+              (TEXT)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>6.2 Relational Integrity</h3>
+      <p>
+        Foreign Keys are strictly enforced. For example, deleting an order will
+        automatically delete its associated `order_items` via the `ON DELETE
+        CASCADE` constraint, preventing orphan records in the database.
+      </p>
+      <h3 style="color: #0a192f; margin-top: 2rem;">6.3 Entity-Relationship Diagram (ERD)</h3>
+      <p>The following ERD maps the relationships between the database tables.</p>
+      <div class="mermaid">
+          erDiagram
+          USERS ||--o{ ORDERS : "places"
+          USERS ||--o{ BOOK_RATINGS : "writes"
+          CATEGORIES ||--o{ BOOKS : "categorizes"
+          BOOKS ||--o{ ORDER_ITEMS : "has"
+          BOOKS ||--o{ BOOK_RATINGS : "receives"
+          ORDERS ||--|{ ORDER_ITEMS : "contains"
+
+          USERS {
+              int id PK
+              string fullname
+              string email UK
+              string password
+              string role
+          }
+          CATEGORIES {
+              int id PK
+              string name UK
+              string icon
+          }
+          BOOKS {
+              int id PK
+              string title
+              string author
+              decimal price
+              int stock
+              int category_id FK
+              string image
+              string pdf_file
+              decimal rating
+          }
+          ORDERS {
+              int id PK
+              int user_id FK
+              decimal total_amount
+              string status
+              string shipping_address
+          }
+          ORDER_ITEMS {
+              int id PK
+              int order_id FK
+              int book_id FK
+              int quantity
+              decimal price
+          }
+          BOOK_RATINGS {
+              int id PK
+              int book_id FK
+              int user_id FK
+              int rating
+              string comment
+          }
+      </div>
+      <div class="diagram-caption">Figure 6.1: Database Entity-Relationship Diagram</div>
+
+
+      <div class="page-break"></div>
+
+      <h2 id="features">7. Features and Functionalities</h2>
+
+      <h3>7.1 Customer / User Interface</h3>
+      <ul>
+        <li>
+          <span class="bold">Advanced Authentication:</span> Secure registration
+          and login system. Passwords are encrypted using PHP's
+          `password_hash()` utilizing the robust bcrypt algorithm.
+        </li>
+        <li>
+          <span class="bold">Interactive Catalog Browsing:</span> Real-time
+          client-side and server-side filtering of books based on text search,
+          category selection, and dynamic price ranges.
+        </li>
+        <li>
+          <span class="bold">Intelligent Shopping Cart:</span> A dynamic cart
+          system dependent on `localStorage`. It intelligently synchronizes with
+          the server database upon opening the checkout page to guarantee
+          accurate pricing and ensure stock availability, discarding items that
+          are out of stock.
+        </li>
+        <li>
+          <span class="bold">Streamlined Checkout Process:</span> A dedicated,
+          distraction-free page capturing shipping details and payment
+          preferences to finalize order creation safely.
+        </li>
+        <li>
+          <span class="bold">Digital Library (My Library):</span> A personalized
+          hub granting users access to their purchased digital assets. If a book
+          has an associated PDF file, users can read it directly from this
+          section after a successful purchase.
+        </li>
+        <li>
+          <span class="bold">Rating and Review System:</span> Users can leave
+          1-to-5 star ratings and textual reviews on books they have interacted
+          with, dynamically updating the book's global average score.
+        </li>
+        <li>
+          <span class="bold">Dark Mode Accessibility:</span> A user-toggleable
+          dark theme, saving preference to local storage, designed to reduce eye
+          strain during prolonged reading and browsing sessions.
+        </li>
+      </ul>
+
+      <h3>7.2 Administrator Dashboard</h3>
+      <ul>
+        <li>
+          <span class="bold">Real-time Analytics Metrics:</span> A dashboard
+          overview presenting key performance indicators, including total
+          accumulated sales, recent orders, total registered users, and total
+          books in the catalog.
+        </li>
+        <li>
+          <span class="bold">Inventory Management (CRUD):</span> Full
+          capabilities to Add, Read, Update, and Delete books. This includes a
+          secure file upload mechanism for both cover images (JPG/PNG) and
+          digital book files (PDF).
+        </li>
+        <li>
+          <span class="bold">Order Fulfillment Workflows:</span> Tools to
+          monitor incoming customer orders, view order details (items purchased,
+          shipping address), and transition their statuses progressively
+          (Pending &rarr; Processing &rarr; Completed &rarr; Cancelled).
+        </li>
+        <li>
+          <span class="bold">User Access Management:</span> The ability to view
+          all registered accounts, elevate users to administrative privileges,
+          or remove malicious accounts.
+        </li>
+      </ul>
+
+      <div class="page-break"></div>
+
+      <h2 id="security">8. Security Measures Implemented</h2>
+      <p>
+        Security is a paramount concern in e-commerce applications. The
+        following measures were strictly implemented:
+      </p>
+      <ul>
+        <li>
+          <span class="bold">SQL Injection Prevention:</span> All database
+          interactions are executed using PHP Data Objects (PDO) with prepared
+          statements. No raw user input is ever concatenated directly into SQL
+          query strings.
+        </li>
+        <li>
+          <span class="bold">Password Cryptography:</span> User passwords are
+          hashed using `PASSWORD_DEFAULT` (bcrypt) before storage. Plaintext
+          passwords are never saved. Validation is done via `password_verify()`.
+        </li>
+        <li>
+          <span class="bold">Session Hijacking Mitigation:</span> User roles and
+          IDs are stored in server-side PHP sessions. Administrative API
+          endpoints strictly check `$_SESSION['user_role'] === 'admin'` before
+          executing any sensitive operation (like deleting a book or changing an
+          order status).
+        </li>
+        <li>
+          <span class="bold">File Upload Security:</span> Uploaded files are
+          strictly checked for errors. PDF uploads verify file extensions to
+          prevent malicious scripts from being uploaded to the server directory.
+        </li>
+      </ul>
+
+      <h2 id="uiux">9. User Interface and User Experience (UI/UX)</h2>
+      <p>
+        The interface was crafted following modern UX methodologies to ensure a
+        frictionless and aesthetically pleasing customer journey.
+      </p>
+      <ul>
+        <li>
+          <span class="bold">Visual Identity & Color Theory:</span> The design
+          relies on a sophisticated color palette featuring deep navy blue
+          (`#0a192f`) as the primary dominant color, contrasted with beige and
+          gold accents. This aesthetic perfectly reflects trust, premium
+          quality, and the academic nature of a distinguished bookstore.
+        </li>
+        <li>
+          <span class="bold">Micro-interactions:</span> Subtle hover states,
+          transition delays, floating effects on images, and card scaling
+          animations are utilized to bring the interface to life and provide
+          immediate visual feedback to user actions.
+        </li>
+        <li>
+          <span class="bold">Typography:</span> Utilization of modern, highly
+          legible Arabic web fonts to ensure comfortable reading across all
+          devices.
+        </li>
+        <li>
+          <span class="bold">Mobile-First Responsiveness:</span> Leveraging
+          Bootstrap's grid system, the layout gracefully collapses on smaller
+          screens. Menus turn into off-canvas sidebars, and grid items stack
+          vertically to ensure usability on mobile phones.
+        </li>
+      </ul>
+
+      <div class="page-break"></div>
+
+      <h3>9.3 Web Interfaces and Source Code Implementations</h3>
+      <p>
+        The following section presents a detailed system walkthrough showing the user interfaces alongside their respective backend and frontend code snippets.
+      </p>
+
+      <!-- 1. Navbar -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.1 Navigation Bar Component</h4>
+        <p>The main responsive navigation bar is shared across all catalog and customer pages, containing links to book categories, search utilities, and session management.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/navbar_r.png" alt="Navbar Interface" />
+            <div class="caption">Figure 9.1: Navigation Bar User Interface (Front-End)</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/navbar.png" alt="Navbar Code" />
+            <div class="caption">Figure 9.2: Navigation Bar Implementation Code (HTML/CSS Structure)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 2. Hero Section -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.2 Hero Banner Section</h4>
+        <p>The bookstore homepage starts with a premium hero section showing key marketing headers, background banners, and search input fields.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/hero_r.png" alt="Hero Interface" />
+            <div class="caption">Figure 9.3: Bookstore Hero Banner User Interface</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/hero.png" alt="Hero Code" />
+            <div class="caption">Figure 9.4: Hero Banner Code Block & Responsive Grid Layout</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 3. About Us and Marketing Component -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.3 About Us and Marketing Component</h4>
+        <p>The informational sections display the bookstore background story and marketing features alongside the core Reactivity/Responsive logic.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/about_r.png" alt="About Us Interface" />
+            <div class="caption">Figure 9.5: About Us page component</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/about.png" alt="About Us Code" />
+            <div class="caption">Figure 9.6: About Us Code implementation</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/why_choose_us_r.png" alt="Why Choose Us Code" />
+            <div class="caption">Figure 9.7: Why Choose Us Features component source code</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 4. Books and Categories -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.4 Catalog and Category Filtering</h4>
+        <p>The catalog interface lists all available titles, categorized cleanly. The system handles live filtering parameters and dynamic book listings asynchronously.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/books.png" alt="Books Interface" />
+            <div class="caption">Figure 9.8: Books Catalog layout and grid items</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/catigory_r.png" alt="Categories Interface" />
+            <div class="caption">Figure 9.9: Dynamic Categories sidebar filtering layout</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/categories.png" alt="Categories Code" />
+            <div class="caption">Figure 9.10: Categories PHP backend retrieval and query logic</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 5. Book Cards and Home Banners -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.5 Dynamic Cards & Homepage Sections</h4>
+        <p>Code snippets defining home sections such as classical books, new books, home book banners, and single cards.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/book_1_r.png" alt="Book Card Code" />
+            <div class="caption">Figure 9.11: Single Book Item Card component source code</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/classic_books_r.png" alt="Classic Books Code" />
+            <div class="caption">Figure 9.12: Classic Books slider and section loading logic</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/new_books_r.png" alt="New Books Code" />
+            <div class="caption">Figure 9.13: New Books grid loading implementation</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/baner_book_home_r.png" alt="Home Banner Code" />
+            <div class="caption">Figure 9.14: Home Promotional Banner rendering source code</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 6. Book Details -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.6 Book Details & Review Section</h4>
+        <p>The Book details page shows specific book details, user comments/ratings, and allows adding the book to cart with quantities.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/book_detail_1.png" alt="Book Detail 1" />
+            <div class="caption">Figure 9.15: Book Detail Page - Overview & Price Info</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/book_detail_2.png" alt="Book Detail 2" />
+            <div class="caption">Figure 9.16: Book Detail Page - Summary and metadata info</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/book_detail_3.png" alt="Book Detail 3" />
+            <div class="caption">Figure 9.17: Book Detail Page - Reviews and User Comments section</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 7. Cart & Checkout Flow -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.7 Cart & Checkout Flow</h4>
+        <p>The shopping cart reads and writes cart values to localStorage. Checkout consumes these variables to process orders securely through transaction APIs.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/checkout.png" alt="Checkout Interface" />
+            <div class="caption">Figure 9.18: Checkout Form and shipping entry inputs</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/cart_r.png" alt="Cart Logic Code" />
+            <div class="caption">Figure 9.19: Client-side LocalStorage Cart operations & sync script</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 8. Library and Orders -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.8 Customer Library & Personal Portal</h4>
+        <p>Purchased digital books are added to "My Library" allowing immediate access. Order history pages track processing and delivery states.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/my_library.png" alt="My Library Interface" />
+            <div class="caption">Figure 9.20: Customer Library panel showing digital PDF books</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/my_orders.png" alt="My Orders Interface" />
+            <div class="caption">Figure 9.21: My Orders section displaying shipping status and total amount</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 9. User Authentication -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.9 Secure Authentication Pages</h4>
+        <p>Customer accounts are protected by secure forms. Logic handles input verification, bcrypt password comparison, and server-side session setups.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/login_r.png" alt="Login Interface" />
+            <div class="caption">Figure 9.22: Login Panel UI</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/login.png" alt="Login Code" />
+            <div class="caption">Figure 9.23: Login Authentication API & Session script</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/sign_up_r.png" alt="Sign Up Interface" />
+            <div class="caption">Figure 9.24: Registration Panel UI</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/sign_up.png" alt="Sign Up Code" />
+            <div class="caption">Figure 9.25: Account Creation and verification logic (PHP)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 10. Admin Dashboard Overview -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.10 Administrator Dashboard</h4>
+        <p>The dashboard provides dynamic metrics of system status, recent orders, and administrative statistics.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/dashboard_r.png" alt="Admin Dashboard Interface" />
+            <div class="caption">Figure 9.26: Dashboard Overview with stats cards</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/dashboard.png" alt="Dashboard API Code" />
+            <div class="caption">Figure 9.27: Dashboard Statistics SQL aggregation script (PHP)</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/sidebar_dashboard.png" alt="Dashboard Sidebar" />
+            <div class="caption">Figure 9.28: Sidebar menu layout of Dashboard</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/styles_dashboard.png" alt="Dashboard Styling Code" />
+            <div class="caption">Figure 9.29: CSS stylesheet defining dashboard visual layout</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 11. Book Management CRUD -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.11 Book Inventory CRUD Operations</h4>
+        <p>Administrators manage bookstore content by adding, reading, updating, and deleting book properties alongside uploading image and document assets.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/books_mangement_r.png" alt="Book Management Interface" />
+            <div class="caption">Figure 9.30: Book CRUD administration panel</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/book_mangement.png" alt="Book CRUD Code" />
+            <div class="caption">Figure 9.31: Backend book creation, upload handling, and delete endpoints</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/edit_book_mangement.png" alt="Edit Book Form" />
+            <div class="caption">Figure 9.32: Update Modal form for existing bookstore books</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 12. Orders and Users Control -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.12 Orders & Users Administration</h4>
+        <p>Panels allowing admins to view customer registries, modify privilege roles, and manage order lifecycles (Pending/Processing/Completed/Cancelled).</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/orders_mangement_r.png" alt="Orders Panel UI" />
+            <div class="caption">Figure 9.33: Orders dashboard listing customer transactions</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/orders_mangement.png" alt="Orders Panel Code" />
+            <div class="caption">Figure 9.34: PHP Order fulfillment updates and status modifications</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/users_mangemaent_r.png" alt="Users Panel UI" />
+            <div class="caption">Figure 9.35: User list dashboard panel</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/users_mangement.png" alt="Users Panel Code" />
+            <div class="caption">Figure 9.36: User account elevation and status management script</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- 13. Footer Section -->
+      <div class="walkthrough-section">
+        <h4 style="color: #0a192f; border-bottom: 1px solid #ddd; padding-bottom: 5px;">9.3.13 Footer Component</h4>
+        <p>The layout finishes with a responsive footer displaying social profiles, dynamic copyright year, and bookstore branding information.</p>
+        <div class="screenshot-group">
+          <div class="screenshot-item">
+            <img src="../photos_codes/footer_r.png" alt="Footer UI" />
+            <div class="caption">Figure 9.37: Footer User Interface</div>
+          </div>
+          <div class="screenshot-item">
+            <img src="../photos_codes/footer.png" alt="Footer Code" />
+            <div class="caption">Figure 9.38: Footer structure markup snippet</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <h2 id="apis">10. Application Programming Interfaces (APIs) Details</h2>
+      <p>
+        To achieve architectural decoupling, a suite of REST-like API endpoints
+        was developed. These endpoints consume and produce JSON data.
+      </p>
+
+      <h3>10.1 Authentication API (`api/auth.php`)</h3>
+      <ul>
+        <li>
+          <span class="bold">POST ?action=login:</span> Accepts `email` and
+          `password`. Validates credentials and initializes the PHP Session.
+          Returns user details (excluding password).
+        </li>
+        <li>
+          <span class="bold">POST ?action=register:</span> Accepts `fullname`,
+          `email`, and `password`. Checks for duplicate emails, hashes the
+          password, and creates the user.
+        </li>
+      </ul>
+
+      <h3>10.2 Books API (`api/books.php`)</h3>
+      <ul>
+        <li>
+          <span class="bold">GET:</span> Retrieves the book catalog. Supports
+          URL query parameters for advanced filtering (`?search=term`,
+          `?category=name`, `?min_price=50`).
+        </li>
+        <li>
+          <span class="bold">GET ?action=library:</span> Retrieves only the
+          books that the currently logged-in user has successfully purchased
+          (Completed orders).
+        </li>
+        <li>
+          <span class="bold">POST:</span> Admin only. Receives Multipart Form
+          Data to create a new book, handling both image and PDF file uploads to
+          the `/uploads/` directory.
+        </li>
+        <li>
+          <span class="bold">PUT / POST (with ID):</span> Admin only. Updates
+          existing book details.
+        </li>
+        <li>
+          <span class="bold">DELETE ?id=X:</span> Admin only. Removes a book
+          from the database.
+        </li>
+      </ul>
+
+      <h3>10.3 Orders API (`api/orders.php`)</h3>
+      <ul>
+        <li>
+          <span class="bold">GET:</span> If user, retrieves their own order
+          history. If Admin, retrieves all orders system-wide, including joined
+          data for order items.
+        </li>
+        <li>
+          <span class="bold">POST:</span> Receives a JSON payload containing
+          order specifics. Validates the cart, creates the order record, and
+          safely decrements inventory quantities using SQL Transactions.
+        </li>
+        <li>
+          <span class="bold">PUT:</span> Admin only. Updates the `status` of a
+          specific order.
+        </li>
+      </ul>
+
+      <h2 id="future">11. Future Enhancements & Roadmap</h2>
+      <p>
+        The current system provides a highly robust foundation. Planned future
+        iterations include:
+      </p>
+      <ul>
+        <li>
+          <span class="bold">Payment Gateway Integration:</span> Transitioning
+          from "Cash on Delivery" to direct integrations with international
+          payment processors such as Stripe, PayPal, or Paymob for automated
+          online credit card transactions.
+        </li>
+        <li>
+          <span class="bold">Machine Learning Recommendations:</span>
+          Implementing a smart recommendation engine (Collaborative Filtering)
+          to suggest titles to users based on their browsing history and the
+          purchase patterns of similar users.
+        </li>
+        <li>
+          <span class="bold">Advanced Analytics Dashboard:</span> Adding visual
+          charts (using libraries like Chart.js) to the Admin Dashboard to
+          visualize sales trends over time, top categories, and geographic
+          distribution of orders.
+        </li>
+        <li>
+          <span class="bold">Dedicated Mobile Application:</span> Developing
+          native iOS and Android applications utilizing frameworks like Flutter
+          or React Native, which can directly consume the existing PHP API
+          endpoints without requiring backend modifications.
+        </li>
+      </ul>
+
+      <div class="page-break"></div>
+
+      <!-- Table of Contents Moved to the End -->
+      <div class="page-break"></div>
+
+      <!-- Summary Tables & Diagrams Appendix -->
+      <h2 id="appendix" style="color: #0a192f; border-bottom: 2px solid #0a192f; padding-bottom: 8px; margin-top: 3rem;">Appendix: System Specifications & Summary Tables</h2>
+      
+      <h3>A.1 System Modules Summary</h3>
+      <p>The table below summarizes the key modules of the Dar Al-Noor E-Bookstore platform, outlining their functional descriptions.</p>
+      <table style="border: 1px solid #0a192f; margin-bottom: 2rem;">
+        <thead>
+          <tr style="background-color: #0a192f; color: #fff;">
+            <th style="color: #fff; background-color: #0a192f; padding: 12px;">Module Name</th>
+            <th style="color: #fff; background-color: #0a192f; padding: 12px;">Functional Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-weight: bold;">User Authentication</td><td>Handles customer login, account registration, secure bcrypt hashing, session setups, and role-based redirect pathways.</td></tr>
+          <tr><td style="font-weight: bold;">Book Catalog</td><td>Enables users to browse inventory, select category sub-filters, execute AJAX search operations, and view dynamic book cards.</td></tr>
+          <tr><td style="font-weight: bold;">Shopping Cart</td><td>Manages book selections client-side utilizing LocalStorage, computing dynamic price aggregates, cart persistence, and stock validations.</td></tr>
+          <tr><td style="font-weight: bold;">Orders System</td><td>Monitors and stores transaction metadata, shipping detail entries, updates inventories via SQL Transactions, and processes order status lifecycle.</td></tr>
+          <tr><td style="font-weight: bold;">Reviews & Ratings</td><td>Fosters customer feedback by recording numeric 1-to-5 star scores, text comments, and computing average ratings per book.</td></tr>
+          <tr><td style="font-weight: bold;">Admin Dashboard</td><td>Empowers administrators with analytics overviews, CRUD capabilities on books, order tracking workflows, and user elevation tools.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="page-break"></div>
+
+      <h3>A.2 Three-Tier Architecture Diagram</h3>
+      <p>The system follows a decoupled Three-Tier Architecture, separating user interaction, business processes, and database records to guarantee speed and security.</p>
+      <div class="three-tier-diag">
+        <div class="tier-box">
+          <div class="tier-title">1. Presentation</div>
+          <div class="tier-content">
+            HTML5, CSS3, Vanilla JS<br/>
+            Bootstrap 5 (RTL)<br/>
+            AOS & SweetAlert2<br/>
+            Local Cart State
+          </div>
+        </div>
+        <div class="arrow-right">→</div>
+        <div class="tier-box">
+          <div class="tier-title">2. Logic / Server</div>
+          <div class="tier-content">
+            PHP 8.x Web APIs<br/>
+            Auth Services<br/>
+            Session Verification<br/>
+            Image Upload Handling
+          </div>
+        </div>
+        <div class="arrow-right">→</div>
+        <div class="tier-box">
+          <div class="tier-title">3. Data Layer</div>
+          <div class="tier-content">
+            MySQL Database<br/>
+            PDO Prepared SQL<br/>
+            Relational Integrity<br/>
+            Sales Ledger records
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <h3>A.3 Security Features & Core Implementations</h3>
+      <p>Robust security implementations safeguard customer data and block external exploits across the application layers.</p>
+      <table style="border: 1px solid #0a192f; margin-bottom: 2rem;">
+        <thead>
+          <tr style="background-color: #0a192f; color: #fff;">
+            <th style="color: #fff; background-color: #0a192f; padding: 12px; width: 30%;">Security Feature</th>
+            <th style="color: #fff; background-color: #0a192f; padding: 12px;">Purpose & Core Execution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-weight: bold;">bcrypt Cryptography</td><td>Encrypts user passwords dynamically before database insertion using the PHP <code>password_hash()</code> protocol.</td></tr>
+          <tr><td style="font-weight: bold;">SQL Injection Block</td><td>Executes database interactions strictly via PDO abstractions using Prepared Statements to neutralize SQL injections.</td></tr>
+          <tr><td style="font-weight: bold;">Session Verification</td><td>Protects sensitive admin functionalities by validating server-side parameters (<code>$_SESSION['user_role'] === 'admin'</code>).</td></tr>
+          <tr><td style="font-weight: bold;">XSS Protection</td><td>Sanitizes values rendered in the DOM using sanitization logic and proper JSON conversions.</td></tr>
+          <tr><td style="font-weight: bold;">File Upload Verifications</td><td>Prevents script execution vulnerabilities by validating file mime types and extensions for both cover files and digital PDFs.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>A.4 Shopping & Order Fulfillment Workflow</h3>
+      <p>Below is the structured order fulfillment pipeline, demonstrating how state propagates from client search to backend transaction finalizing.</p>
+      <ol style="margin-bottom: 3rem;">
+        <li style="margin-bottom: 0.6rem;"><span class="bold">Catalog Browsing:</span> Client reviews books in catalog and applies category or price parameters.</li>
+        <li style="margin-bottom: 0.6rem;"><span class="bold">Cart Insertion:</span> Customer adds selections to shopping cart, saving list parameters to <code>localStorage</code>.</li>
+        <li style="margin-bottom: 0.6rem;"><span class="bold">Checkout Submission:</span> Client inserts shipping details. JavaScript triggers <code>api/orders.php</code> via <code>fetch()</code> payload.</li>
+        <li style="margin-bottom: 0.6rem;"><span class="bold">API Verification:</span> PHP script starts a PDO transaction, confirms inventory records, inserts values into database tables, and decrements stock.</li>
+        <li style="margin-bottom: 0.6rem;"><span class="bold">Transaction Finalization:</span> If database updates succeed, transaction commits, local storage clears, and user library populates with digital purchases.</li>
+      </ol>
+
+      <div class="page-break"></div>
+
+      <div class="toc" id="index">
+        <h2 class="text-center">Table of Contents (Index)</h2>
+        <ul>
+          <li><a href="#team">Project Team Members</a></li>
+          <li><a href="#intro">1. Introduction</a></li>
+          <li><a href="#problem">2. Problem Statement</a></li>
+          <li><a href="#goals">3. Project Objectives</a></li>
+          <li><a href="#tech">4. Technologies and Libraries Used</a></li>
+          <li><a href="#arch">5. System Architecture & Data Flow</a></li>
+          <li><a href="#db">6. Database Schema Design</a></li>
+          <li><a href="#features">7. Features and Functionalities</a></li>
+          <li><a href="#security">8. Security Measures Implemented</a></li>
+          <li>
+            <a href="#uiux">9. User Interface and User Experience (UI/UX)</a>
+            <ul style="padding-left: 1.5rem; margin-bottom: 0; font-size: 1.05rem;">
+              <li><a href="#uiux" style="border-bottom: none; display: inline;">9.1 Visual & Responsive Guidelines</a></li>
+              <li><a href="#uiux" style="border-bottom: none; display: inline;">9.2 Micro-interactions & Styling</a></li>
+              <li><a href="#index" style="border-bottom: none; display: inline;">9.3 System Walkthrough & Code Snippets</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#apis"
+              >10. Application Programming Interfaces (APIs) Details</a
+            >
+          </li>
+          <li><a href="#future">11. Future Enhancements & Roadmap</a></li>
+          <li><a href="#appendix">Appendix: System Specifications & Summary Tables</a></li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

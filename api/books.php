@@ -2,7 +2,7 @@
 // api/books.php - CRUD for Books
 session_start();
 header('Content-Type: application/json');
-require_once '../db_connect.php';
+require_once '../php/db_connect.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -66,17 +66,32 @@ switch($method) {
         // Get all books or filter by category
         $query = "SELECT b.*, c.name as category_name FROM books b LEFT JOIN categories c ON b.category_id = c.id";
         $params = [];
+        $whereClauses = [];
 
         if (isset($_GET['category']) && $_GET['category'] !== 'all') {
-            $query .= " WHERE c.name = ?";
-            $params[] = $_GET['category'];
+            $whereClauses[] = "TRIM(c.name) = ?";
+            $params[] = trim($_GET['category']);
         }
 
         if (isset($_GET['search'])) {
             $search = "%" . $_GET['search'] . "%";
-            $query .= (strpos($query, 'WHERE') !== false ? " AND" : " WHERE") . " (b.title LIKE ? OR b.author LIKE ?)";
+            $whereClauses[] = "(b.title LIKE ? OR b.author LIKE ?)";
             $params[] = $search;
             $params[] = $search;
+        }
+
+        if (isset($_GET['min_price'])) {
+            $whereClauses[] = "b.price >= ?";
+            $params[] = (float)$_GET['min_price'];
+        }
+
+        if (isset($_GET['max_price'])) {
+            $whereClauses[] = "b.price <= ?";
+            $params[] = (float)$_GET['max_price'];
+        }
+
+        if (!empty($whereClauses)) {
+            $query .= " WHERE " . implode(" AND ", $whereClauses);
         }
 
         $query .= " ORDER BY b.created_at DESC";

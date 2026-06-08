@@ -1,7 +1,7 @@
 <?php
 session_start();
 header('Content-Type: application/json');
-require_once '../db_connect.php';
+require_once '../php/db_connect.php';
 
 function isAdmin() {
     return isset($_SESSION['user_role']) && strtolower($_SESSION['user_role']) === 'admin';
@@ -51,21 +51,27 @@ switch($method) {
         break;
 
     case 'POST':
-        // Create new order
+        // Create new order (ضيف أو مسجّل — يُربط الطلب بجلسة PHP فقط لتفادي أخطاء المفتاح الأجنبي)
         $data = json_decode(file_get_contents('php://input'), true);
-        if (!$data) {
-            echo json_encode(['success' => false, 'message' => 'بيانات غير صالحة']);
+        if (!$data || !is_array($data['items'] ?? null) || count($data['items']) === 0) {
+            echo json_encode(['success' => false, 'message' => 'بيانات الطلب ناقصة أو غير صالحة']);
             exit;
         }
 
         try {
             $conn->beginTransaction();
 
-            $userId = $data['user_id'] ?? null;
-            $totalAmount = $data['total_amount'];
-            $paymentMethod = $data['payment_method'];
-            $shippingAddress = $data['shipping_address'];
-            $phone = $data['phone'];
+            // لا نثق بـ user_id القادم من المتصفح (قد يكون غير موجود في users فيسبب فشل FK)
+            $userId = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
+
+            $totalAmount = round((float) ($data['total_amount'] ?? 0), 2);
+            $paymentMethod = (string) ($data['payment_method'] ?? 'cash');
+            $shippingAddress = (string) ($data['shipping_address'] ?? '');
+            $phone = (string) ($data['phone'] ?? '');
+
+            if ($totalAmount <= 0) {
+                throw new Exception('إجمالي الطلب غير صالح');
+            }
 
             // Insert into orders
             $query = "INSERT INTO orders (user_id, total_amount, payment_method, shipping_address, phone, status) 
@@ -74,22 +80,43 @@ switch($method) {
             $stmt->execute([$userId, $totalAmount, $paymentMethod, $shippingAddress, $phone]);
             $orderId = $conn->lastInsertId();
 
-            // Insert items
+            // Insert items + تحديث المخزون (مع دعم قواعد قديمة بدون عمود sales_count)
+            $hasSalesCount = false;
+            try {
+                $colStmt = $conn->query("SHOW COLUMNS FROM books LIKE 'sales_count'");
+                $hasSalesCount = $colStmt && $colStmt->fetch() !== false;
+            } catch (Exception $e) {
+                $hasSalesCount = false;
+            }
+
             foreach ($data['items'] as $item) {
+                $bookId = (int) ($item['id'] ?? 0);
+                $qty = (int) ($item['qty'] ?? 0);
+                $linePrice = round((float) ($item['price'] ?? 0), 2);
+                if ($bookId <= 0 || $qty <= 0 || $linePrice < 0) {
+                    throw new Exception('بيانات أحد بنود الطلب غير صالحة');
+                }
+
                 $itemQuery = "INSERT INTO order_items (order_id, book_id, quantity, price) VALUES (?, ?, ?, ?)";
                 $itemStmt = $conn->prepare($itemQuery);
-                $itemStmt->execute([$orderId, $item['id'], $item['qty'], $item['price']]);
+                $itemStmt->execute([$orderId, $bookId, $qty, $linePrice]);
 
-                // Update book sales count and stock
-                $updateBookQuery = "UPDATE books SET stock = stock - ?, sales_count = sales_count + ? WHERE id = ?";
-                $updateBookStmt = $conn->prepare($updateBookQuery);
-                $updateBookStmt->execute([$item['qty'], $item['qty'], $item['id']]);
+                if ($hasSalesCount) {
+                    $updateBookQuery = "UPDATE books SET stock = stock - ?, sales_count = IFNULL(sales_count, 0) + ? WHERE id = ?";
+                    $updateBookStmt = $conn->prepare($updateBookQuery);
+                    $updateBookStmt->execute([$qty, $qty, $bookId]);
+                } else {
+                    $updateBookStmt = $conn->prepare("UPDATE books SET stock = stock - ? WHERE id = ?");
+                    $updateBookStmt->execute([$qty, $bookId]);
+                }
             }
 
             $conn->commit();
-            echo json_encode(['success' => true, 'order_id' => $orderId]);
+            echo json_encode(['success' => true, 'order_id' => (int) $orderId]);
         } catch (Exception $e) {
-            $conn->rollBack();
+            if ($conn->inTransaction()) {
+                $conn->rollBack();
+            }
             echo json_encode(['success' => false, 'message' => $e->getMessage()]);
         }
         break;

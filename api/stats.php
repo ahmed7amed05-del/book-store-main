@@ -2,7 +2,7 @@
 // api/stats.php - Real-time Dashboard Stats
 session_start();
 header('Content-Type: application/json');
-require_once '../db_connect.php';
+require_once '../php/db_connect.php';
 
 function isAdmin() {
     return isset($_SESSION['user_role']) && strtolower($_SESSION['user_role']) === 'admin';
